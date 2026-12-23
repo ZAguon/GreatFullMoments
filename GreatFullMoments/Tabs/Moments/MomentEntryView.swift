@@ -36,7 +36,8 @@ struct MomentEntryView: View {
                         if title.isEmpty, note.isEmpty, imageData == nil {
                             dismiss()
                         } else {
-                            isShowingCancelConfirmation = true                        }
+                            isShowingCancelConfirmation = true
+                        }
                     }
                     .confirmationDialog("Discard Moment", isPresented: $isShowingCancelConfirmation) {
                         Button("Discard Moment", role: .destructive) {
@@ -52,6 +53,7 @@ struct MomentEntryView: View {
                         )
                         dataContainer.context.insert(newMoment)
                         do {
+                            try dataContainer.badgeManager.unlockBadges(newMoment: newMoment)
                             try dataContainer.context.save()
                             dismiss()
                         } catch {
