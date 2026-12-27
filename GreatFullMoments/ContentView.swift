@@ -10,7 +10,7 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         TabView{
-            Tab("Moments", image: "MomentsTab") {
+            Tab("Moments", systemImage: "hexagon.fill") {
                 MomentsView()
             }
             Tab("Acheivements", systemImage: "medal.fill") {
@@ -23,4 +23,10 @@ struct ContentView: View {
 #Preview {
     ContentView()
         .sampleDataContainer()
+}
+
+#Preview("Dark") {
+    ContentView()
+        .sampleDataContainer()
+        .preferredColorScheme(.dark)
 }

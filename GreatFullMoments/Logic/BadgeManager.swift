@@ -26,12 +26,18 @@ class BadgeManager {
             case .firstEntry where moments.count >= 1,
                 .fiveStars where moments.count >= 5,
                 .shutterbug where moments.count(where: { $0.image != nil }) >= 3,
-                .expressive where moments.count(where: {$0.image != nil && !$0.note.isEmpty}) >= 5,
-                .perfectTen where moments.count >= 10 && lockedBadges.count == 1:
+                .expressive where moments.count(where: {$0.image != nil && !$0.note.isEmpty}) >= 5:
                 newlyUnlocked.append(badge)
             default:
                 continue
             }
+        }
+        
+        //Check last, once every other bagde has been decided
+        if moments.count >= 10,
+           lockedBadges.count - newlyUnlocked.count == 1,
+           let perfectTen = lockedBadges.first(where: {$0.details == .perfectTen}) {
+            newlyUnlocked.append(perfectTen)
         }
         
         for badge in newlyUnlocked {

@@ -27,7 +27,9 @@ struct AcheivementsView: View {
             }
             
             .navigationTitle("Achievements")
-            .navigationBarTitleDisplayMode(.inline)        }
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
     
     private var contentStack: some View {

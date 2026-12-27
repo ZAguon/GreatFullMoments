@@ -24,7 +24,7 @@ struct MomentDetailView: View {
         .toolbar {
             ToolbarItem(placement: .destructiveAction) {
                 Button {
-                    
+                    showConfirmation = true
                 } label: {
                     Image(systemName: "trash")
                 }
@@ -75,7 +75,6 @@ struct MomentDetailView: View {
                     .scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: 16))
             }
-            Text("Image")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
@@ -88,4 +87,12 @@ struct MomentDetailView: View {
             .sampleDataContainer()
     }
    
+}
+
+#Preview("Long Note") {
+    
+    NavigationStack {
+        MomentDetailView(moment: Moment.longTextSample)
+            .sampleDataContainer()
+    }
 }

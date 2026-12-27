@@ -32,9 +32,10 @@ struct UnlockedBadgeView: View {
                         .font(.caption2.bold())
                 }
             }
-            
             .padding()
-            .frame(width: 210, height: 225)
+            .frame(width: 210)
+            .frame(minWidth: 225)
+            .fixedSize()
             .multilineTextAlignment(.leading)
             .foregroundStyle(.white)
             .background(badge.details.color.opacity(0.8))
